@@ -48,9 +48,9 @@ This mod comes with the following entries in `data/broom_closet/soul_island/`:
 | File | Island |
 |---|---|
 | `island0.json` | Blank Slate |
-| `island2.json` | Warped Isle |
-| `island3.json` | Spruce Pond |
-| `island4.json` | Placeholder (already hidden) |
+| `island1.json` | Warped Isle |
+| `island2.json` | Spruce Pond |
+| `island3.json` | Placeholder (already hidden) |
 
 - **To replace one:** put your own file at the same path in your datapack.
 - **To hide one:** make the file contain just `{"enabled": false}`.
