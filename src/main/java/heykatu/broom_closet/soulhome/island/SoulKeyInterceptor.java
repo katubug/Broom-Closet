@@ -6,12 +6,12 @@ import heykatu.broom_closet.network.OpenSoulIslandPickerPayload;
 import heykatu.broom_closet.soulhome.SoulHomeCompat;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -83,13 +83,13 @@ public final class SoulKeyInterceptor {
         return name.isEmpty() ? "?" : name;
     }
 
-    // No pick yet and no home yet, show the screen again
+    // No pick yet and no home yet (or an empty one from Re-Create World), show the screen again
     public static boolean needsPick(MinecraftServer server, UUID owner) {
         if (SoulIslandChoices.get(server).has(owner)) return false;
 
-        ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION,
-                ResourceLocation.fromNamespaceAndPath(SoulHomeCompat.MODID, owner.toString()));
-        if (server.getLevel(key) != null) return false;
+        ResourceKey<Level> key = SoulIslandRebuild.key(owner);
+        ServerLevel level = server.getLevel(key);
+        if (level != null) return SoulIslandRebuild.isHollow(level);
         return !Files.isDirectory(DimensionType.getStorageFolder(key, server.getWorldPath(LevelResource.ROOT)));
     }
 }

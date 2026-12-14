@@ -6,12 +6,14 @@ import heykatu.broom_closet.soulhome.SoulHomeCompat;
 import heykatu.broom_closet.soulhome.island.SoulIslandChoices;
 import heykatu.broom_closet.soulhome.island.SoulIslandOption;
 import heykatu.broom_closet.soulhome.island.SoulIslandOptions;
+import heykatu.broom_closet.soulhome.island.SoulIslandRebuild;
 import heykatu.broom_closet.soulhome.island.SoulKeyInterceptor;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -45,6 +47,10 @@ public record ChooseSoulIslandPayload(ResourceLocation optionId, InteractionHand
         UUID self = player.getUUID();
         if (!SoulKeyInterceptor.needsPick(player.server, self)) return;
         SoulIslandChoices.get(player.server).set(self, option.structure(), option.spawn().orElse(null));
+
+        // level already there means it's an empty one, SoulHome won't build it so we do
+        ServerLevel existing = SoulIslandRebuild.level(player.server, self);
+        if (existing != null) SoulIslandRebuild.place(player.server, self, existing);
 
         // Run the key's own finish-use, which is how SoulHome teleports.
         // just in case the key's gone from that hand, the pick is saved and they just use it again.

@@ -53,6 +53,10 @@ config = "${mod_id}.ftbchunks.mixins.json"
 [[mixins]]
 config = "${mod_id}.soulhome.mixins.json"
 
+# Hexerei woodcutter crash fix, gated by HexereiMixinPlugin
+[[mixins]]
+config = "${mod_id}.hexerei.mixins.json"
+
 # The [[accessTransformers]] block allows you to declare where your AT file is.
 # If this block is omitted, a fallback attempt will be made to load an AT from META-INF/accesstransformer.cfg
 #[[accessTransformers]]
