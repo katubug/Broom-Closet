@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "broom_closet:item/wayfarers_compass_03"
+  }
+}

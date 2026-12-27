@@ -41,12 +41,29 @@ public class Config {
             "Requires SoulHome."
     ).define("soulhomeIslandPicker", true);
 
+    // --- Wayfarer's Compass --------------------------------------------------------------------
+    private static final ModConfigSpec.IntValue COMPASS_SEARCH_RADIUS = BUILDER.comment(
+            "How far (in blocks) the Wayfarer's Compass looks for structures around the player.",
+            "Larger values are slower."
+    ).defineInRange("compassSearchRadius", 1024, 64, 8192);
+
+    private static final ModConfigSpec.IntValue COMPASS_COOLDOWN_TICKS = BUILDER.comment(
+            "Cooldown (in ticks) between uses of the Wayfarer's Compass."
+    ).defineInRange("compassCooldownTicks", 20, 0, 1200);
+
+    private static final ModConfigSpec.BooleanValue COMPASS_SHOW_DISTANCE = BUILDER.comment(
+            "Whether the Wayfarer's Compass shows the distance to the structure in Selective mode."
+    ).define("compassShowDistance", true);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     public static boolean soulhomeWeather;
     public static boolean soulhomeSleep;
     public static boolean soulhomeResetPhantomTimer;
     public static boolean soulhomeIslandPicker;
+    public static int compassSearchRadius;
+    public static int compassCooldownTicks;
+    public static boolean compassShowDistance;
 
     private static boolean validateItemName(final Object obj) {
         return obj instanceof String itemName && BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(itemName));
@@ -54,14 +71,17 @@ public class Config {
 
     @SubscribeEvent
     static void onLoad(final ModConfigEvent event) {
-        // The mod now registers two ModConfigSpecs (this and cClientConfig), and both
-        // classes' onLoad listen for any ModConfigEvent on the mod bus. Need this guard
-        // so that each only reads its own spec's values once that spec is done loading.
+        // The mod now registers two ModConfigSpecs, and both
+        // classes' onLoad listen for any ModConfigEvent. Need this guard
+        // so that each only reads values once that spec is done loading.
         if (event.getConfig().getSpec() != SPEC) return;
 
         soulhomeWeather = SOULHOME_WEATHER.get();
         soulhomeSleep = SOULHOME_SLEEP.get();
         soulhomeResetPhantomTimer = SOULHOME_RESET_PHANTOM_TIMER.get();
         soulhomeIslandPicker = SOULHOME_ISLAND_PICKER.get();
+        compassSearchRadius = COMPASS_SEARCH_RADIUS.get();
+        compassCooldownTicks = COMPASS_COOLDOWN_TICKS.get();
+        compassShowDistance = COMPASS_SHOW_DISTANCE.get();
     }
 }

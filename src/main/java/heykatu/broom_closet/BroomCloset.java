@@ -1,6 +1,7 @@
 package heykatu.broom_closet;
 
 import com.mojang.logging.LogUtils;
+import heykatu.broom_closet.compass.Compass;
 import heykatu.broom_closet.ftbchunks.FtbChunksSidebarOverrides;
 import heykatu.broom_closet.ftbquests.FtbTextColorOverrides;
 import heykatu.broom_closet.soulhome.SoulHomeBiomeModifiers;
@@ -62,6 +63,9 @@ public class BroomCloset {
 
         // Wishlist: purely client-side visual preference
         Wishlist.register(modEventBus);
+
+        // Points at nearby structures
+        Compass.register(modEventBus);
 
         // SoulHome addon fixes. runtime behavior is gated in Config
         SoulHomeBiomeModifiers.register(modEventBus);
