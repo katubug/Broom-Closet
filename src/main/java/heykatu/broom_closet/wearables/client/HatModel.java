@@ -11,15 +11,12 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
@@ -49,12 +46,8 @@ public class HatModel extends HumanoidModel<LivingEntity> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer ignored, int combinedLight, int combinedOverlay, int color) {
-        // The consumer passed here targets an armor texture; our block model textures live on
-        // the block atlas, so we source our own consumer from the main buffer source.
-        MultiBufferSource bufferSource = Minecraft.getInstance().renderBuffers().bufferSource();
-        VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS));
-
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer consumer, int combinedLight, int combinedOverlay, int color) {
+        // already on the block atlas, see CosmeticHatItem
         poseStack.pushPose();
 
         parent.head.translateAndRotate(poseStack);
