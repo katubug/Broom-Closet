@@ -75,6 +75,12 @@ public class ClientConfig {
             "Requires FTB Quests."
     ).defineInRange("ftbTextShadowOffsetY", 1, -16, 16);
 
+    private static final ModConfigSpec.IntValue DEFAULT_MIN_QUEST_WINDOW_WIDTH = BUILDER.comment(
+            "Default min opened quest window width for every chapter, so you don't have to set it on each one.",
+            "If you set a chapter default, that overrides this.",
+            "Set to 0 to turn this off. Works even if ftbStyling is false. Requires FTB Quests."
+    ).defineInRange("defaultMinQuestWindowWidth", 0, 0, 3000);
+
     // Seeded with FTB's own default 16 legacy color codes (0-9, a-f).
     // Deliberately excludes k/l/m/n/o/r (obfuscated/bold/strikethrough/underline/italic/reset)
     // Also excludes 'z' (FTB's rainbow code), which has no fixed hex to seed with.
@@ -127,6 +133,7 @@ public class ClientConfig {
     public static String ftbTextShadowColor;
     public static int ftbTextShadowOffsetX;
     public static int ftbTextShadowOffsetY;
+    public static int defaultMinQuestWindowWidth;
     public static List<? extends String> codeRemaps;
     public static boolean disableFtbChunksMap;
     public static boolean disableDeathWaypoints;
@@ -154,6 +161,7 @@ public class ClientConfig {
         ftbTextShadowColor = FTB_TEXT_SHADOW_COLOR.get();
         ftbTextShadowOffsetX = FTB_TEXT_SHADOW_OFFSET_X.get();
         ftbTextShadowOffsetY = FTB_TEXT_SHADOW_OFFSET_Y.get();
+        defaultMinQuestWindowWidth = DEFAULT_MIN_QUEST_WINDOW_WIDTH.get();
         codeRemaps = CODE_REMAPS.get();
         disableFtbChunksMap = DISABLE_FTB_CHUNKS_MAP.get();
         disableDeathWaypoints = DISABLE_DEATH_WAYPOINTS.get();

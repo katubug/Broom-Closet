@@ -27,4 +27,16 @@ public abstract class ViewQuestPanelMixin {
         TextColor color = TextColor.parseColor(ClientConfig.questSubtitleColor).result().orElseThrow();
         return original.setStyle(original.getStyle().withColor(color));
     }
+
+    // 0 = chapter didn't set one. no ordinal, it gets called twice and both need this
+    @ModifyExpressionValue(
+            method = "addWidgets",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Ldev/ftb/mods/ftbquests/quest/Chapter;getDefaultMinWidth()I"
+            )
+    )
+    private int broomcloset$defaultMinWidth(int original) {
+        return original > 0 ? original : ClientConfig.defaultMinQuestWindowWidth;
+    }
 }
