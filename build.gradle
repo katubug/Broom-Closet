@@ -204,6 +204,10 @@ dependencies {
     // under the version number "1.20.1.14" despite being the 1.21.1 build.
     runtimeOnly "maven.modrinth:xIDoUI7f:fM507At5"
 
+    // --- Field Guide (optional, taming/breeding icons on animal pages) ---
+    // compile only, this is 2.0.0+1.21.1-neoforge
+    compileOnly "maven.modrinth:72RRCWM6:3MKFT2Va"
+
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
     // The group id is ignored when searching -- in this case, it is "blank"

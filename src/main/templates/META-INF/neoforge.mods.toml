@@ -53,7 +53,7 @@ config = "${mod_id}.ftbchunks.mixins.json"
 [[mixins]]
 config = "${mod_id}.soulhome.mixins.json"
 
-# Hexerei woodcutter crash fix, gated by HexereiMixinPlugin
+# Hexerei woodcutter crash + drying rack fixes, gated by HexereiMixinPlugin
 [[mixins]]
 config = "${mod_id}.hexerei.mixins.json"
 
@@ -138,6 +138,13 @@ modId = "soulhome"
 type = "optional"
 ordering = "AFTER"
 side = "BOTH"
+
+# Field Guide is an optional dependency -- only used for the taming/breeding icons on animal pages.
+[[dependencies."${mod_id}"]]
+modId = "fieldguide"
+type = "optional"
+ordering = "AFTER"
+side = "CLIENT"
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't

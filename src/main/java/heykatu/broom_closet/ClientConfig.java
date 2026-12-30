@@ -120,6 +120,11 @@ public class ClientConfig {
             "darkening will be less noticeable. Requires SoulHome."
     ).define("soulhomeStormDarkening", true);
 
+    private static final ModConfigSpec.BooleanValue FIELD_GUIDE_ANIMAL_INFO = BUILDER.comment(
+            "Whether Field Guide's animal pages get extra icons for taming and breeding foods.",
+            "Requires Field Guide."
+    ).define("fieldGuideAnimalInfo", true);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     public static boolean ftbStyling;
@@ -138,6 +143,7 @@ public class ClientConfig {
     public static boolean disableFtbChunksMap;
     public static boolean disableDeathWaypoints;
     public static boolean soulhomeStormDarkening;
+    public static boolean fieldGuideAnimalInfo;
 
     private static boolean validateCodeRemap(final Object obj) {
         return obj instanceof String s && CODE_REMAP_PATTERN.matcher(s).matches();
@@ -166,6 +172,7 @@ public class ClientConfig {
         disableFtbChunksMap = DISABLE_FTB_CHUNKS_MAP.get();
         disableDeathWaypoints = DISABLE_DEATH_WAYPOINTS.get();
         soulhomeStormDarkening = SOULHOME_STORM_DARKENING.get();
+        fieldGuideAnimalInfo = FIELD_GUIDE_ANIMAL_INFO.get();
     }
 
     // Off in packs without FTB Quests regardless of the config default.

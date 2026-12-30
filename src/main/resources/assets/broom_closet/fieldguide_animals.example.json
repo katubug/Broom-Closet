@@ -1,0 +1,39 @@
+// Example only, the mod never reads this file.
+// To use it: copy to assets/broom_closet/fieldguide_animals.json in a resource pack
+// (or kubejs/assets/broom_closet/fieldguide_animals.json), keep only the animals you want to change, then F3+T.
+// Your copy gets merged with the built-in list. Your line replaces that animal's whole line, so include both tame and breed.
+//
+// tame  = paw icon.    Leave it out for no paw.
+// breed = hearts icon. Leave it out to look the foods up automatically, [] for no hearts.
+// Animals that aren't in any list get no icons.
+{
+  // items
+  "minecraft:llama": { "tame": ["Ride it until it calms down"], "breed": ["minecraft:hay_block"] },
+
+  // tags, lists everything in the tag
+  "minecraft:cat": { "tame": ["#minecraft:cat_food"], "breed": ["#minecraft:cat_food"] },
+
+  // plain text, just no colons in it
+  "minecraft:wolf": { "tame": ["minecraft:bone"], "breed": ["Any meat"] },
+
+  // lang keys work too, if you want it translated
+  "minecraft:horse": {
+    "tame": ["fieldguide.broom_closet.ride_to_tame"],
+    "breed": ["minecraft:golden_carrot", "minecraft:golden_apple", "minecraft:enchanted_golden_apple"]
+  },
+
+  // "food" = anything the animal accepts as food
+  "roots:beetle": { "tame": ["food"], "breed": ["food"] },
+
+  // mix whatever you like. Text goes first, then up to 6 items, then "and N more"
+  "quark:crab": { "breed": ["Fish", "minecraft:wheat", "minecraft:chicken"] },
+
+  // hearts only, foods looked up automatically
+  "minecraft:cow": {},
+
+  // paw only
+  "minecraft:mule": { "tame": ["Ride it until it calms down"], "breed": [] },
+
+  // no icons, hides an animal from the built-in list
+  "minecraft:bee": { "breed": [] }
+}

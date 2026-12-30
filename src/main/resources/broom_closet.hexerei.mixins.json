@@ -5,6 +5,7 @@
   "plugin": "heykatu.broom_closet.mixin.HexereiMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "DryingRackTileMixin",
     "WoodcutterContainerMixin"
   ],
   "client": [

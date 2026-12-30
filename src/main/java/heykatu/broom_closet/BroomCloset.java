@@ -2,6 +2,7 @@ package heykatu.broom_closet;
 
 import com.mojang.logging.LogUtils;
 import heykatu.broom_closet.compass.Compass;
+import heykatu.broom_closet.fieldguide.FieldGuideAnimalIcons;
 import heykatu.broom_closet.ftbchunks.FtbChunksSidebarOverrides;
 import heykatu.broom_closet.ftbquests.FtbTextColorOverrides;
 import heykatu.broom_closet.soulhome.SoulHomeBiomeModifiers;
@@ -96,6 +97,11 @@ public class BroomCloset {
             // Guarded so FtbChunksSidebarOverrides is never loaded on a pack without FTB Chunks installed.
             if (ModList.get().isLoaded("ftbchunks")) {
                 FtbChunksSidebarOverrides.register();
+            }
+
+            // Same deal, needs Field Guide's classes.
+            if (ModList.get().isLoaded("fieldguide")) {
+                event.enqueueWork(() -> FieldGuideAnimalIcons.register());
             }
         }
     }
