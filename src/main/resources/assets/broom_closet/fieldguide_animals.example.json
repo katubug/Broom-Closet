@@ -1,4 +1,5 @@
-// Example only, the mod never reads this file.
+// Example only, the mod never reads this file. Editing it here does nothing.
+// Delete the one in config/broom_closet to get a fresh copy next launch.
 // To use it: copy to assets/broom_closet/fieldguide_animals.json in a resource pack
 // (or kubejs/assets/broom_closet/fieldguide_animals.json), keep only the animals you want to change, then F3+T.
 // Your copy gets merged with the built-in list. Your line replaces that animal's whole line, so include both tame and breed.

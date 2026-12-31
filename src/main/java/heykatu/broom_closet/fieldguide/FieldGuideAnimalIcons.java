@@ -21,6 +21,7 @@ public class FieldGuideAnimalIcons implements AttributeProvider {
     private static final ResourceLocation BREED_ICON = icon("breed");
 
     public static void register() {
+        AnimalInfo.dropExample();
         AttributeRegistry.register(new FieldGuideAnimalIcons());
         NeoForge.EVENT_BUS.addListener(TagsUpdatedEvent.class, event -> {
             // singleplayer fires this on the server thread too

@@ -24,11 +24,15 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
+import java.io.IOException;
 import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -72,6 +76,20 @@ public class AnimalInfo {
             } catch (Exception ex) {
                 LOGGER.error("Bad {} in {}", FILE, resource.sourcePackId(), ex);
             }
+        }
+    }
+
+    // just for people to copy from, nothing reads it
+    static void dropExample() {
+        String name = "fieldguide_animals.example.json";
+        Path target = FMLPaths.CONFIGDIR.get().resolve(BroomCloset.MODID).resolve(name);
+        if (Files.exists(target)) return;
+        try {
+            Files.createDirectories(target.getParent());
+            Path source = ModList.get().getModFileById(BroomCloset.MODID).getFile().findResource("assets", BroomCloset.MODID, name);
+            Files.write(target, Files.readAllBytes(source));
+        } catch (IOException ex) {
+            LOGGER.warn("Couldn't write {}", target, ex);
         }
     }
 
