@@ -57,6 +57,22 @@ config = "${mod_id}.soulhome.mixins.json"
 [[mixins]]
 config = "${mod_id}.hexerei.mixins.json"
 
+# hides water behind aquarium glass panes, gated by FintasticMixinPlugin
+[[mixins]]
+config = "${mod_id}.fintastic.mixins.json"
+
+# lets brewed potions count in Enchanted's recipes, gated by EnchantedMixinPlugin
+[[mixins]]
+config = "${mod_id}.enchanted.mixins.json"
+
+# The Magician protects gold tools on cutting boards, gated by TarotCardsMixinPlugin
+[[mixins]]
+config = "${mod_id}.tarotcards.mixins.json"
+
+# Shows which pots a crop grows in on the Botany Pots JEI page
+[[mixins]]
+config = "${mod_id}.botanypots.mixins.json"
+
 # The [[accessTransformers]] block allows you to declare where your AT file is.
 # If this block is omitted, a fallback attempt will be made to load an AT from META-INF/accesstransformer.cfg
 #[[accessTransformers]]

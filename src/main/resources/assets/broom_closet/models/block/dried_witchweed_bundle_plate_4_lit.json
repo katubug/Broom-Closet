@@ -1,0 +1,7 @@
+{
+  "parent": "hexerei:block/dried_sage_bundle_plate_4_lit",
+  "textures": {
+    "0": "broom_closet:block/dried_witchweed_bundle",
+    "particle": "broom_closet:block/dried_witchweed_bundle"
+  }
+}

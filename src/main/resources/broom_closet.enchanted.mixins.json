@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "heykatu.broom_closet.mixin.enchanted",
+  "plugin": "heykatu.broom_closet.mixin.EnchantedMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "KettleRecipeMixin",
+    "SpinningRecipeMixin",
+    "SpinningWheelBlockEntityMixin"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

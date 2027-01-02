@@ -1,0 +1,6 @@
+{
+  "parent": "hexerei:item/sage_bundle",
+  "textures": {
+    "4": "broom_closet:block/witchweed_bundle"
+  }
+}

@@ -41,6 +41,11 @@ public class Config {
             "Requires SoulHome."
     ).define("soulhomeIslandPicker", true);
 
+    private static final ModConfigSpec.BooleanValue SOULHOME_FLIGHT = BUILDER.comment(
+            "Whether everyone can fly like in creative mode while they're in a soul home.",
+            "Requires SoulHome. Takes effect the next time you enter one."
+    ).define("soulhomeFlight", true);
+
     // --- Wayfarer's Compass --------------------------------------------------------------------
     private static final ModConfigSpec.IntValue COMPASS_SEARCH_RADIUS = BUILDER.comment(
             "How far (in blocks) the Wayfarer's Compass looks for structures around the player.",
@@ -61,6 +66,7 @@ public class Config {
     public static boolean soulhomeSleep;
     public static boolean soulhomeResetPhantomTimer;
     public static boolean soulhomeIslandPicker;
+    public static boolean soulhomeFlight;
     public static int compassSearchRadius;
     public static int compassCooldownTicks;
     public static boolean compassShowDistance;
@@ -80,6 +86,7 @@ public class Config {
         soulhomeSleep = SOULHOME_SLEEP.get();
         soulhomeResetPhantomTimer = SOULHOME_RESET_PHANTOM_TIMER.get();
         soulhomeIslandPicker = SOULHOME_ISLAND_PICKER.get();
+        soulhomeFlight = SOULHOME_FLIGHT.get();
         compassSearchRadius = COMPASS_SEARCH_RADIUS.get();
         compassCooldownTicks = COMPASS_COOLDOWN_TICKS.get();
         compassShowDistance = COMPASS_SHOW_DISTANCE.get();

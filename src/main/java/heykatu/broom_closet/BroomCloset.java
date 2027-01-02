@@ -5,6 +5,7 @@ import heykatu.broom_closet.compass.Compass;
 import heykatu.broom_closet.fieldguide.FieldGuideAnimalIcons;
 import heykatu.broom_closet.ftbchunks.FtbChunksSidebarOverrides;
 import heykatu.broom_closet.ftbquests.FtbTextColorOverrides;
+import heykatu.broom_closet.incense.Incense;
 import heykatu.broom_closet.soulhome.SoulHomeBiomeModifiers;
 import heykatu.broom_closet.wearables.Wearables;
 import heykatu.broom_closet.wishlist.Wishlist;
@@ -67,6 +68,11 @@ public class BroomCloset {
 
         // Points at nearby structures
         Compass.register(modEventBus);
+
+        // More bundles for the sage burning plate
+        if (ModList.get().isLoaded("hexerei")) {
+            Incense.register(modEventBus);
+        }
 
         // SoulHome addon fixes. runtime behavior is gated in Config
         SoulHomeBiomeModifiers.register(modEventBus);

@@ -32,6 +32,11 @@
   "key.categories.broom_closet": "Broom Closet",
   "key.broom_closet.toggle_wishlist": "Toggle Wishlist",
   "item.broom_closet.wishlist": "Wishlist",
+  "item.broom_closet.witchweed_bundle": "Witchweed Bundle",
+  "item.broom_closet.dried_witchweed_bundle": "Dried Witchweed Bundle",
+  "item.broom_closet.dried_witchweed_bundle.tooltip.use": "Place on a Sage Burning Plate and light with Flint and Steel",
+  "item.broom_closet.dried_witchweed_bundle.tooltip.effect": "Everyone within %s blocks can fly!",
+  "item.broom_closet.dried_witchweed_bundle.tooltip.time": "Burns for another %sm %ss",
   "gui.broom_closet.wishlist.title": "Wishlist",
   "gui.broom_closet.wishlist.help": "Press %s while hovering an item in JEI on an inventory to add it to this list. The desired item or block will then highlight in-world and in inventories. Click an entry to remove it from your wishlist.",
   "gui.broom_closet.wishlist.empty": "Your wishlist is empty. Hover an item and press %s to add it.",
@@ -97,5 +102,7 @@
   "structure.minecraft.ruined_portal_nether": "Nether Ruined Portal",
   "structure.minecraft.ancient_city": "Ancient City",
   "structure.minecraft.trail_ruins": "Trail Ruins",
-  "structure.minecraft.trial_chambers": "Trial Chambers"
+  "structure.minecraft.trial_chambers": "Trial Chambers",
+  "jei.broom_closet.crop_pot.any": "Grows in any botany pot",
+  "jei.broom_closet.crop_pot.some": "Only grows in these pots"
 }

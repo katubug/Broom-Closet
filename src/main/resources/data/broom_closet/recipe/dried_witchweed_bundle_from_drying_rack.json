@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hexerei"
+    }
+  ],
+  "type": "hexerei:drying_rack",
+  "input": {
+    "item": "broom_closet:witchweed_bundle"
+  },
+  "output": {
+    "id": "broom_closet:dried_witchweed_bundle"
+  },
+  "dryingTime": 4000
+}
